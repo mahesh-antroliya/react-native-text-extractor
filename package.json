@@ -1,0 +1,82 @@
+{
+  "name": "react-native-text-extractor",
+  "version": "0.1.0",
+  "description": "Select, copy and tap the text inside any image, or read it with one function call. On-device, for iOS and Android, no Expo needed.",
+  "main": "lib/index.js",
+  "react-native": "src/index.ts",
+  "types": "lib/index.d.ts",
+  "files": [
+    "lib",
+    "src",
+    "android/build.gradle",
+    "android/consumer-rules.pro",
+    "android/src/main",
+    "ios/Core",
+    "ios/Bridge",
+    "Package.swift",
+    "react-native-text-extractor.podspec",
+    "example/App.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "build": "rm -rf lib && tsc -p tsconfig.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "test": "npm run build && node --test test/*.test.js",
+    "test:ios": "swiftc -swift-version 5 -o /tmp/rnte-tests ios/Core/TextLayout.swift ios/Tests/TextLayoutTests.swift && /tmp/rnte-tests",
+    "prepare": "npm run build"
+  },
+  "codegenConfig": {
+    "name": "TextExtractorSpec",
+    "type": "all",
+    "jsSrcsDir": "src/specs",
+    "android": {
+      "javaPackageName": "com.textextractor"
+    },
+    "ios": {
+      "componentProvider": {
+        "TextExtractorView": "RNTEComponentView"
+      },
+      "modulesProvider": {
+        "TextExtractor": "RNTETextExtractorModule"
+      }
+    }
+  },
+  "swiftpmConfig": {
+    "name": "ReactNativeTextExtractor"
+  },
+  "keywords": [
+    "react-native",
+    "android",
+    "ios",
+    "ocr",
+    "text-recognition",
+    "text-extraction",
+    "image-to-text",
+    "live-text",
+    "selectable",
+    "copy-text",
+    "ml-kit"
+  ],
+  "peerDependencies": {
+    "react": ">=18",
+    "react-native": ">=0.76.0"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mahesh-antroliya/react-native-text-extractor.git"
+  },
+  "homepage": "https://github.com/mahesh-antroliya/react-native-text-extractor#readme",
+  "bugs": {
+    "url": "https://github.com/mahesh-antroliya/react-native-text-extractor/issues"
+  },
+  "devDependencies": {
+    "@types/react": "^19.3.4",
+    "react": "^19.3.0",
+    "react-native": "^0.89.1",
+    "react-test-renderer": "^19.3.0",
+    "typescript": "^5.9.3"
+  }
+}
