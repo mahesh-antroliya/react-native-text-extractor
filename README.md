@@ -14,8 +14,16 @@ Select, copy and tap the text inside any image, or read it with one function cal
 
 ## Install
 
+With npm:
+
 ```sh
 npm install react-native-text-extractor
+```
+
+Or with Yarn:
+
+```sh
+yarn add react-native-text-extractor
 ```
 
 If your iOS app uses CocoaPods, run `pod install` in the `ios` folder. Then rebuild the app.
