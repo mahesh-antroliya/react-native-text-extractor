@@ -1,6 +1,6 @@
 # react-native-text-extractor
 
-Select, copy and tap the text inside any image, or read it with one function call.
+React Native OCR library to select, copy and extract text from images on iOS and Android. Let people select text right on the image, or read it with one function call. It runs on the device, using Apple's Live Text and Vision on iOS and Google ML Kit text recognition on Android.
 
 <img src="https://raw.githubusercontent.com/mahesh-antroliya/react-native-text-extractor/main/docs/demo.gif" width="360" alt="Screen recording on iOS: a word in a photo of a tilted poster is long-pressed, the selection is dragged wider and copied, then an email address is selected and Open is chosen from the menu" />
 
@@ -9,7 +9,7 @@ Select, copy and tap the text inside any image, or read it with one function cal
 - **`<SelectableImage>`**: an image whose text can be long-pressed, selected and copied, even when the photo is tilted. Links, emails and phone numbers are tappable, and the selection menu has **Open** for them.
 - **`extractText()`**: returns the text and where each line is.
 - **Many languages**: Latin, Chinese, Japanese, Korean and Devanagari scripts, detected automatically.
-- **On the device**: images are never uploaded. It uses Apple's Live Text and Vision on iOS, and Google ML Kit on Android.
+- **On the device**: images are never uploaded.
 - **Works with React Native CLI**: Expo is not needed.
 
 ## Install
@@ -36,7 +36,7 @@ Needs React Native 0.76 or later with the New Architecture. In Expo, use a devel
 | Selecting and copying | 7 (API 24) | 16, on devices with Live Text (iPhone XS and later) |
 | `onSelectionChange`, **Open** in the menu | 7 (API 24) | 17 |
 
-## Make an image selectable
+## Select and copy text in an image
 
 ```tsx
 import { SelectableImage } from 'react-native-text-extractor';
@@ -69,7 +69,7 @@ On Android:
 
 It also takes the usual `View` props. Screen readers read out the text in the image unless you set `accessibilityLabel`.
 
-## Just get the text
+## Extract text from an image (OCR)
 
 ```ts
 import { extractText } from 'react-native-text-extractor';
@@ -136,6 +136,32 @@ TextExtractor_scripts=latin,devanagari
 - Recognition is not perfect. Let people check anything important, such as totals and account numbers.
 - Links can be misread too: one wrong letter opens a different site. If that matters in your app, use `onLinkPress` to show `link.url` and ask before opening it.
 - Paragraphs side by side are kept apart, but complicated page layouts can still come out in the wrong order.
+
+## FAQ
+
+### How do I select and copy text from an image in React Native?
+
+Use [`<SelectableImage>`](#select-and-copy-text-in-an-image) in place of `Image`. People long-press a word, drag to select more, and copy it.
+
+### Does it bring Live Text to Android?
+
+It gives you a similar experience. Live Text itself is Apple's and only runs on iOS. On Android, this library finds the text with ML Kit and adds its own selection, copy menu and tappable links.
+
+### Can I use it for OCR without showing the image?
+
+Yes. [`extractText()`](#extract-text-from-an-image-ocr) takes an image and returns its text and the position of each line, with no component on screen.
+
+### Does it work offline?
+
+Yes on iOS. On Android, the text models are downloaded once, then it works offline. To avoid the download, [ship the models inside the app](#where-the-android-model-comes-from).
+
+### Does it work with Expo?
+
+Yes, in a development build. It does not run in Expo Go.
+
+### Can it read text from a live camera or a PDF?
+
+No, it reads still images. Take a photo first, or turn the PDF page into an image, then pass that in.
 
 ## License
 

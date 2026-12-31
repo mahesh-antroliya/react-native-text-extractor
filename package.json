@@ -1,7 +1,7 @@
 {
   "name": "react-native-text-extractor",
-  "version": "0.1.0",
-  "description": "Select, copy and tap the text inside any image, or read it with one function call. On-device, for iOS and Android, no Expo needed.",
+  "version": "0.1.1",
+  "description": "React Native OCR library to select, copy and extract text from images on iOS and Android. On-device text recognition with Live Text and ML Kit.",
   "main": "lib/index.js",
   "react-native": "src/index.ts",
   "types": "lib/index.d.ts",
@@ -51,13 +51,19 @@
     "android",
     "ios",
     "ocr",
+    "react-native-ocr",
     "text-recognition",
     "text-extraction",
+    "text-extractor",
+    "extract-text",
     "image-to-text",
     "live-text",
     "selectable",
+    "select-text",
     "copy-text",
-    "ml-kit"
+    "ml-kit",
+    "mlkit",
+    "vision"
   ],
   "peerDependencies": {
     "react": ">=18",
